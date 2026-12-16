@@ -1,0 +1,6 @@
+{
+  "name": "Зверьки · Подбор ссылок",
+  "description": "Генератор уникальных коротких ссылок Яндекс Маркет без повторов с мгновенным переходом и учётом проверенных комбинаций.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
