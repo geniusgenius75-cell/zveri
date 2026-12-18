@@ -40,14 +40,20 @@ export function PWAInstallButton() {
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
             <div className="w-full max-w-sm rounded-2xl bg-white border border-[#E4E6EB] p-6">
               <h3 className="text-base font-bold text-[#14151A]">
-                Установка на iPhone / iPad
+                Установка на iPhone
               </h3>
+              <p className="mt-1.5 text-xs text-[#5E6472]">
+                Важно: откройте ссылку именно в браузере <strong className="text-[#14151A]">Safari</strong> (не внутри Telegram или WhatsApp).
+              </p>
               <ol className="mt-3 space-y-2 text-sm text-[#5E6472] list-decimal list-inside">
                 <li>
-                  Нажмите кнопку <strong className="text-[#14151A]">«Поделиться»</strong> внизу экрана Safari.
+                  Нажмите кнопку <strong className="text-[#14151A]">«Поделиться»</strong> (квадрат со стрелкой вверх внизу Safari).
                 </li>
                 <li>
-                  Выберите пункт <strong className="text-[#14151A]">«На экран „Домой“»</strong>.
+                  Пролистайте меню ниже и нажмите <strong className="text-[#14151A]">«На экран „Домой“»</strong>.
+                </li>
+                <li>
+                  Нажмите <strong className="text-[#14151A]">«Добавить»</strong> в правом верхнем углу.
                 </li>
               </ol>
               <button
@@ -68,11 +74,11 @@ export function PWAInstallButton() {
 }
 
 export function PWAInstallCard() {
-  const { isInstalled } = usePWAInstall();
+  const { isInstalled, isIOS } = usePWAInstall();
   const [copiedUrl, setCopiedUrl] = useState(false);
 
   const appUrl =
-    typeof window !== 'undefined' ? window.location.origin : '';
+    typeof window !== 'undefined' ? window.location.href.split('#')[0] : '';
 
   const handleCopyUrl = async () => {
     if (!appUrl) return;
@@ -92,44 +98,48 @@ export function PWAInstallCard() {
   return (
     <div className="bg-white border border-[#E4E6EB] rounded-2xl p-6">
       <h2 className="text-base font-bold text-[#14151A]">
-        Приложение и сборка APK
+        {isIOS ? 'Установить на iPhone' : 'Приложение на телефон'}
       </h2>
       <p className="mt-1.5 text-xs text-[#5E6472] leading-relaxed">
-        Приложение настроено как PWA с манифестом, иконками и офлайн-режимом. Установите напрямую или соберите APK в PWABuilder.
+        {isIOS
+          ? 'Добавьте «Зверьки» на главный экран через Safari — откроется на весь экран как обычное приложение, а ваша история сохранится на этом iPhone.'
+          : 'Приложение настроено как PWA с иконками и офлайн-режимом. Установите напрямую или откройте ссылку в Safari на iPhone.'}
       </p>
 
       <div className="mt-4 space-y-2.5">
         <PWAInstallButton />
 
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={handleCopyUrl}
-            className="min-h-[42px] px-3 py-2 text-xs font-medium text-[#14151A] bg-[#F2F4F7] hover:bg-[#E6E9EF] rounded-xl transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
-          >
-            {copiedUrl ? (
-              <>
-                <Check className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />
-                <span className="text-[#16A34A]">Скопировано</span>
-              </>
-            ) : (
-              <>
-                <Copy className="w-3.5 h-3.5 shrink-0" />
-                <span>Адрес PWA</span>
-              </>
-            )}
-          </button>
+        {!isIOS && (
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={handleCopyUrl}
+              className="min-h-[42px] px-3 py-2 text-xs font-medium text-[#14151A] bg-[#F2F4F7] hover:bg-[#E6E9EF] rounded-xl transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+            >
+              {copiedUrl ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />
+                  <span className="text-[#16A34A]">Скопировано</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3.5 h-3.5 shrink-0" />
+                  <span>Ссылка</span>
+                </>
+              )}
+            </button>
 
-          <a
-            href="https://www.pwabuilder.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="min-h-[42px] px-3 py-2 text-xs font-semibold text-white bg-[#14151A] hover:bg-[#262832] rounded-xl transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
-          >
-            <span>PWABuilder</span>
-            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-          </a>
-        </div>
+            <a
+              href="https://www.pwabuilder.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[42px] px-3 py-2 text-xs font-semibold text-white bg-[#14151A] hover:bg-[#262832] rounded-xl transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+            >
+              <span>PWABuilder</span>
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+            </a>
+          </div>
+        )}
       </div>
     </div>
   );
